@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 1s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+img {
+    width: 220px;
+    max-width: 90%;
+    border-radius: 20px;
+    margin: 20px ;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>One Question 💭</h1>
+    <p>Are you ready for a small surprise?</p>
+    <button onclick="nextPage(2)">Yes</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Sorry 💌</h1>
+    <p>
+        Sorry for the delayed birthday wishes.<br>
+        Please tap the button below 💖
+    </p>
+    <button onclick="playMusic()">Play Music</button><br><br>
+    <button onclick="nextPage(3)">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>Happy Birthday 🎉</h1>
+    <img src="images.jpeg">
+    <p>
+        Wishing you happiness, good health,<br>
+        and success in everything you do.
+    </p>
+    <p><strong>Thank you for everything ❤</strong></p>
+    <p>— Your Younger Brother</p>
+</div>
+
+<audio id="music">
+    <source src="c:\Users\HP\Downloads\Happy-Birthday.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function nextPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+
+    if (num === 2) {
+        document.getElementById('music').play();
+        createHearts();
+    }
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
